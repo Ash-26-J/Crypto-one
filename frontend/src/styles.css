@@ -1,0 +1,264 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "IBM Plex Sans", sans-serif;
+  --bg: #07111f;
+  --bg-elevated: rgba(8, 20, 37, 0.82);
+  --border: rgba(125, 171, 219, 0.18);
+  --text: #edf5ff;
+  --muted: #8ca5c0;
+  --accent: #4fd1c5;
+  --accent-strong: #f6ad55;
+  --error: #fc8181;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(79, 209, 197, 0.18), transparent 30%),
+    radial-gradient(circle at top right, rgba(246, 173, 85, 0.18), transparent 25%),
+    linear-gradient(160deg, #020817, #07111f 50%, #0c1628);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.shell {
+  width: min(1240px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.hero,
+.panel {
+  backdrop-filter: blur(16px);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  margin: 0 0 10px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.hero-copy,
+.muted,
+.recipe-step p,
+small {
+  color: var(--muted);
+}
+
+.run-button,
+.secondary-button,
+.chip,
+.icon-button {
+  border: 0;
+  border-radius: 999px;
+  transition: transform 160ms ease, opacity 160ms ease, background 160ms ease;
+}
+
+.run-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, var(--accent), #3182ce);
+  color: #04101d;
+  font-weight: 700;
+}
+
+.secondary-button {
+  justify-content: center;
+  background: linear-gradient(135deg, #f6ad55, #f56565);
+}
+
+.run-button:hover,
+.secondary-button:hover,
+.chip:hover,
+.icon-button:hover,
+.operation-card:hover {
+  transform: translateY(-1px);
+}
+
+.run-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.panel-grid,
+.workspace-grid {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.panel-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.workspace-grid {
+  grid-template-columns: 0.95fr 1.05fr;
+}
+
+.panel {
+  padding: 24px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+textarea,
+input {
+  width: 100%;
+  border: 1px solid rgba(140, 165, 192, 0.2);
+  background: rgba(2, 8, 23, 0.75);
+  color: var(--text);
+  border-radius: 18px;
+}
+
+textarea {
+  min-height: 260px;
+  resize: vertical;
+  padding: 18px;
+}
+
+input {
+  padding: 12px 14px;
+}
+
+.suggestions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.suggestions-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.chip {
+  padding: 8px 14px;
+  background: rgba(79, 209, 197, 0.14);
+  color: var(--text);
+}
+
+.operations-list,
+.recipe-list {
+  display: grid;
+  gap: 14px;
+}
+
+.operation-card,
+.recipe-step {
+  border: 1px solid rgba(140, 165, 192, 0.18);
+  border-radius: 20px;
+  background: rgba(4, 14, 28, 0.7);
+}
+
+.operation-card {
+  padding: 16px;
+  text-align: left;
+  color: var(--text);
+}
+
+.operation-card span,
+.operation-card small {
+  display: block;
+}
+
+.operation-card.selected {
+  border-color: rgba(79, 209, 197, 0.7);
+  background: rgba(79, 209, 197, 0.12);
+}
+
+.recipe-step {
+  padding: 18px;
+}
+
+.recipe-step-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  background: rgba(252, 129, 129, 0.12);
+  color: var(--text);
+}
+
+.error {
+  color: var(--error);
+  margin-top: 14px;
+}
+
+@media (max-width: 920px) {
+  .hero,
+  .panel-grid,
+  .workspace-grid {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .hero {
+    align-items: stretch;
+  }
+}

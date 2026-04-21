@@ -1,0 +1,14 @@
+{
+  "name": "cyberkey",
+  "description": "the all in one one encryption decrytpion tool",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev:frontend": "npm --workspace frontend run dev",
+    "build:frontend": "npm --workspace frontend run build",
+    "serve:frontend": "npm --workspace frontend run serve"
+  }
+}
